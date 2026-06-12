@@ -15,8 +15,8 @@ export const site = {
 	links: {
 		// Real profile URLs pending — see README checklist. Rendered as
 		// labelled pending items, never as broken links.
-		linkedin: null as string | null,
-		github: null as string | null
+		linkedin: "https://www.linkedin.com/in/krystian-mazurkiewicz/" as string | null,
+		github: "https://github.com/KrystianMazurkiewicz/" as string | null
 	},
 	/** Shown as an availability line; update freely. */
 	availability: '[Add availability status — e.g. open for consulting from Q3 2026]'
