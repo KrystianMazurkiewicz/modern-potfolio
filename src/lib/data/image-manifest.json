@@ -1,0 +1,205 @@
+{
+	"home/studcan": {
+		"base": "/images/home/studcan",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"home/vegvesen-trafikk": {
+		"base": "/images/home/vegvesen-trafikk",
+		"widths": [
+			240
+		],
+		"width": 240,
+		"height": 240
+	},
+	"me": {
+		"base": "/images/me",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680,
+			1920
+		],
+		"width": 1941,
+		"height": 2038
+	},
+	"printerspace/printerspace-1": {
+		"base": "/images/printerspace/printerspace-1",
+		"widths": [
+			400,
+			507
+		],
+		"width": 507,
+		"height": 1070
+	},
+	"printerspace/printerspace-2": {
+		"base": "/images/printerspace/printerspace-2",
+		"widths": [
+			400,
+			507
+		],
+		"width": 507,
+		"height": 1070
+	},
+	"printerspace/printerspace-3": {
+		"base": "/images/printerspace/printerspace-3",
+		"widths": [
+			400,
+			507
+		],
+		"width": 507,
+		"height": 1070
+	},
+	"printerspace/printerspace-4": {
+		"base": "/images/printerspace/printerspace-4",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"printerspace/printerspace-walkthrough-poster": {
+		"base": "/images/printerspace/printerspace-walkthrough-poster",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"studcan/studcan-1": {
+		"base": "/images/studcan/studcan-1",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"studcan/studcan-contract-signing-mobile": {
+		"base": "/images/studcan/studcan-contract-signing-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"studcan/studcan-dashboard-mobile": {
+		"base": "/images/studcan/studcan-dashboard-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"studcan/studcan-hero-desktop": {
+		"base": "/images/studcan/studcan-hero-desktop",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"studcan/studcan-intake-form-mobile": {
+		"base": "/images/studcan/studcan-intake-form-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"trashtracker/trashtracker-dashboard-mobile": {
+		"base": "/images/trashtracker/trashtracker-dashboard-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"trashtracker/trashtracker-expiry-reminders-mobile": {
+		"base": "/images/trashtracker/trashtracker-expiry-reminders-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"trashtracker/trashtracker-hero-desktop": {
+		"base": "/images/trashtracker/trashtracker-hero-desktop",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680
+		],
+		"width": 1680,
+		"height": 1050
+	},
+	"trashtracker/trashtracker-shopping-list-mobile": {
+		"base": "/images/trashtracker/trashtracker-shopping-list-mobile",
+		"widths": [
+			400,
+			432
+		],
+		"width": 432,
+		"height": 932
+	},
+	"vegvesen-trafikk/vegvesen-hero-screen": {
+		"base": "/images/vegvesen-trafikk/vegvesen-hero-screen",
+		"widths": [
+			400,
+			503
+		],
+		"width": 503,
+		"height": 1064
+	},
+	"vegvesen-trafikk/vegvesen-live-incidents-mobile": {
+		"base": "/images/vegvesen-trafikk/vegvesen-live-incidents-mobile",
+		"widths": [
+			400,
+			507
+		],
+		"width": 507,
+		"height": 1070
+	},
+	"vegvesen-trafikk/vegvesen-road-status-mobile": {
+		"base": "/images/vegvesen-trafikk/vegvesen-road-status-mobile",
+		"widths": [
+			400,
+			506
+		],
+		"width": 506,
+		"height": 1070
+	},
+	"vegvesen-trafikk/vegvesen-weather-forecast-mobile": {
+		"base": "/images/vegvesen-trafikk/vegvesen-weather-forecast-mobile",
+		"widths": [
+			400,
+			502
+		],
+		"width": 502,
+		"height": 1060
+	}
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with the final domain before deploying (see README checklist)
+Sitemap: https://ADD-FINAL-DOMAIN.example/sitemap.xml
