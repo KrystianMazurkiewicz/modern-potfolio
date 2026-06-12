@@ -1,25 +1,34 @@
 <script lang="ts">
 	import { isPending, projects } from '$lib/data/projects';
+	import { l, t } from '$lib/i18n.svelte';
 	import { reveal } from '$lib/motion/reveal';
 	import Seo from '$lib/components/Seo.svelte';
-	import SectionHead from '$lib/components/SectionHead.svelte';
 	import Media from '$lib/components/Media.svelte';
 </script>
 
 <Seo
-	title="Work"
-	description="Work index: real-time public infrastructure at Statens vegvesen, the Talent AutoPilot recruitment platform, and systems built end to end — from workflow tools to local AI experiments."
+	title={l('Work', 'Arbeid')}
+	description={l(
+		'Work index: the Vegvesen trafikk app at Statens vegvesen, the Talent AutoPilot recruitment platform, and the prototypes and experiments built along the way.',
+		'Arbeidsindeks: Vegvesen trafikk-appen hos Statens vegvesen, rekrutteringsplattformen Talent AutoPilot, og prototypene og eksperimentene bygget underveis.'
+	)}
 	path="/work"
 />
 
 <div class="page">
 	<header class="wk__head">
-		<p class="note rv" use:reveal>Work index · {projects.length} entries</p>
-		<h1 class="rv" use:reveal={{ delay: 80 }}>Case files</h1>
+		<p class="note rv" use:reveal>
+			{t(l('Work index', 'Arbeidsindeks'))} · {projects.length}
+			{t(l('entries', 'oppføringer'))}
+		</p>
+		<h1 class="rv" use:reveal={{ delay: 80 }}>{t(l('Case files', 'Casefiler'))}</h1>
 		<p class="wk__intro rv" use:reveal={{ delay: 160 }}>
-			Every entry follows the same route — something unclear went in, something working came
-			out. Entries range from nationwide production services to deliberate experiments;
-			the status column says which is which.
+			{t(
+				l(
+					'Every entry follows the same route — something unclear went in, something working came out. The first two are my actual jobs; the rest are prototypes and experiments. The status column says which is which.',
+					'Hver oppføring følger samme rute — noe uklart gikk inn, noe fungerende kom ut. De to første er de faktiske jobbene mine; resten er prototyper og eksperimenter. Statuskolonnen sier hva som er hva.'
+				)
+			)}
 		</p>
 	</header>
 
@@ -29,15 +38,15 @@
 				<a class="row" href="/work/{p.slug}">
 					<span class="row__index note">{p.index}</span>
 					<span class="row__main">
-						<span class="row__title" style:view-transition-name="vt-title-{p.slug}">{p.title}</span>
-						<span class="row__prop">{p.proposition}</span>
+						<span class="row__title" style:view-transition-name="vt-title-{p.slug}">{t(p.title)}</span>
+						<span class="row__prop">{t(p.proposition)}</span>
 					</span>
 					<span class="row__facts">
-						<span class="note">{p.status}</span>
+						<span class="note">{t(p.status)}</span>
 						{#if !isPending(p.year)}
-							<span class="row__year note">{p.year}</span>
+							<span class="row__year note">{t(p.year)}</span>
 						{/if}
-						<span class="row__roles">{p.roles.join(' · ')}</span>
+						<span class="row__roles">{p.roles.map(t).join(' · ')}</span>
 					</span>
 					<span class="row__thumb" aria-hidden="true">
 						{#if p.hero}

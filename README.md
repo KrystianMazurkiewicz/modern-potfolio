@@ -47,9 +47,10 @@ src/
   app.css                   ← design tokens (colors, type, spacing, motion) + base styles
   app.html                  ← shell; sets the `js` class that gates scroll-reveal styles
   lib/
+    i18n.svelte.ts          ← EN/NO locale store: `l(en, no)` pairs, `t()`, IP-based default
     data/
-      site.ts               ← name, email, links, availability, nav
-      projects.ts           ← ALL portfolio content (see "Adding a project")
+      site.ts               ← name, email, links, nav (bilingual strings)
+      projects.ts           ← ALL portfolio content, bilingual (see "Adding a project")
       capabilities.ts       ← capability map (six stations, tools, proof links)
       lab.ts                ← workbench entries
       image-manifest.json   ← generated; exact dimensions for every optimized image
@@ -59,13 +60,13 @@ src/
       preferences.ts        ← prefers-reduced-motion helper
     components/             ← Seo, Pic, Media, PlaceholderFrame, HeroSchematic,
                               ProjectModule, SectionHead, IoLine, PulseGrid,
-                              SiteHeader, SiteFooter, SysStatus
+                              SiteHeader, SiteFooter
   routes/
-    +layout.svelte          ← fonts, view transitions, lab-mode switch, "lab" key listener
-    +page.svelte            ← index: hero schematic, featured modules, capabilities, CTA
+    +layout.svelte          ← fonts, view transitions, lab-mode switch, locale detection
+    +page.svelte            ← index: hero schematic, featured modules, prototypes, CTA
     work/+page.svelte       ← work index (all entries)
     work/[slug]/            ← case-study template, prerendered per project
-    profile/+page.svelte    ← operator card, two desks, capability matrix, availability
+    profile/+page.svelte    ← bio, two desks, capability matrix
     contact/+page.svelte    ← direct email + copy button (no fake form)
     lab/+page.svelte        ← workbench (dark mode) + Pulse Grid experiment
     sitemap.xml/+server.ts  ← generated from project data
@@ -75,10 +76,19 @@ static/                     ← generated images, video, favicon, robots.txt, OG
 
 ### Where content lives
 
-**Everything editorial is in `src/lib/data/`.** No copy is hardcoded in markup except
-section labels. Strings starting with `[Add` are deliberate placeholders: they render
-in a visible "pending note" style (dashed steel border) and are listed in the checklist
-below. Never replace them with invented facts.
+**Everything editorial is in `src/lib/data/`.** Translatable strings are `l(en, no)`
+pairs (plain strings when both languages agree) rendered through `t()` from
+`$lib/i18n.svelte`. Strings starting with `[Add` are deliberate placeholders: they
+render in a visible "pending note" style (dashed steel border) and are listed in the
+checklist below. Never replace them with invented facts.
+
+### Language (EN/NO)
+
+The header toggle switches language instantly and persists the choice in
+`localStorage`. With no saved choice, the layout asks `api.country.is` (IP only — no
+cookies, no consent banner needed) and defaults to Norwegian for visitors in Norway,
+English everywhere else. Prerendered HTML is English; the locale is applied on
+hydration.
 
 ### Adding a project
 
@@ -162,36 +172,15 @@ Each item below is currently a visible `[Add …]` placeholder or a documented s
 
 **Site-wide (`src/lib/data/site.ts`, `static/robots.txt`)**
 - [ ] Final production domain (replaces `https://ADD-FINAL-DOMAIN.example` in `site.ts` and `robots.txt`)
-- [ ] LinkedIn profile URL (`site.links.linkedin`)
-- [ ] GitHub profile URL (`site.links.github`)
-- [ ] Availability status line (`site.availability`)
 - [ ] Optional: a designed social-preview card to replace the generated `static/og-default.png`
 
-**Vegvesen trafikk**
-- [ ] Approved usage figures or public metrics, if shareable
-- [ ] 1–2 specific non-confidential features Krystian contributed to
-- [ ] Start year of the role (shown as “Current” until provided)
-
 **Talent AutoPilot**
-- [ ] Current stage (pilot users, design partners, launch status)
 - [ ] Company URL once public
-- [ ] Product screenshots: evaluation view, pipeline view, explainability detail
-      (three labelled placeholder frames are waiting in the case study)
-- [ ] Founding year (shown as “Current” until provided)
-
-**StudCan**
-- [ ] The professors' response / what happened after the presentation
-
-**TrashTracker**
-- [ ] Course/team context and what the concept was evaluated against
-- [ ] Year of the project
 
 **Printerspace**
 - [ ] Backend/integration status — real printers or simulated?
-- [ ] Year of the project
 
 **Python chatroom & bots**
-- [ ] Year
 - [ ] Networking model (sockets/threads/async, how clients connect)
 - [ ] Bot behavior (what they respond to, how structured)
 - [ ] Main technical lesson
@@ -201,10 +190,6 @@ Each item below is currently a visible `[Add …]` placeholder or a documented s
 **Local AI / Gemma via Ollama**
 - [ ] Hardware details and which Gemma variants run acceptably
 - [ ] Screenshot or short capture of the interface (placeholder frame waiting)
-
-**Capabilities (`src/lib/data/capabilities.ts`)**
-- [ ] Review the `core` vs `exploratory` split — it is an honest first pass
-      (Kotlin, C#, PHP, Go, Kubernetes marked exploratory) and easy to adjust.
 
 **Lab**
 - [ ] Tetris: bench space reserved; build it when it can be excellent.

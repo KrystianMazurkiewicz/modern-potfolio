@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { site } from '$lib/data/site';
+	import { l, t } from '$lib/i18n.svelte';
 	import { reveal } from '$lib/motion/reveal';
 	import Seo from '$lib/components/Seo.svelte';
 
@@ -17,40 +18,42 @@
 </script>
 
 <Seo
-	title="Contact"
-	description="Contact Krystian Mazurkiewicz — full-stack developer and product builder in Drammen, Norway. Open to consulting, collaboration and good unclear ideas."
+	title={l('Contact', 'Kontakt')}
+	description={l(
+		'Contact Krystian Mazurkiewicz — full-stack developer and product builder in Drammen, Norway. Open to consulting, collaboration and good unfinished ideas.',
+		'Kontakt Krystian Mazurkiewicz — fullstackutvikler og produktbygger i Drammen. Åpen for konsulentarbeid, samarbeid og gode uferdige idéer.'
+	)}
 	path="/contact"
 />
 
 <div class="page">
 	<section class="ct">
-		<p class="note rv" use:reveal>Contact · open input port</p>
+		<p class="note rv" use:reveal>{t(l('Contact · open input', 'Kontakt · åpen inngang'))}</p>
 		<h1 class="rv" use:reveal={{ delay: 60 }}>
-			Bring the idea before it’s ready.
+			{t(l('Rough ideas welcome.', 'Uferdige idéer er velkomne.'))}
 		</h1>
 		<p class="ct__intro rv" use:reveal={{ delay: 120 }}>
-			Consulting, collaboration, a role worth discussing, or a product that exists only as a
-			frustrated description — all valid inputs. Plain email beats a contact form: it goes
-			straight to a human and you keep a copy.
+			{t(
+				l(
+					'Consulting, collaboration, a role worth discussing — or a product idea you can only describe as a frustration so far. All of it counts. Plain email works best: it goes straight to me, and you keep a copy.',
+					'Konsulentarbeid, samarbeid, en rolle verdt å diskutere — eller en produktidé du foreløpig bare kan beskrive som en frustrasjon. Alt teller. Vanlig e-post fungerer best: den går rett til meg, og du beholder en kopi.'
+				)
+			)}
 		</p>
 
 		<div class="ct__action rv" use:reveal={{ delay: 180 }}>
 			<a class="ct__mail" href="mailto:{site.email}">{site.email}</a>
 			<button class="ct__copy" onclick={copyEmail} aria-live="polite">
-				{copied ? 'Copied ✓' : 'Copy address'}
+				{copied ? t(l('Copied ✓', 'Kopiert ✓')) : t(l('Copy address', 'Kopier adressen'))}
 			</button>
 		</div>
 
 		<dl class="ct__grid">
 			<div class="rv" use:reveal>
-				<dt class="note">Location</dt>
-				<dd>{site.location} — CET, an hour from Oslo</dd>
+				<dt class="note">{t(l('Location', 'Sted'))}</dt>
+				<dd>{t(site.location)} — {t(l('CET, an hour from Oslo', 'CET, en time fra Oslo'))}</dd>
 			</div>
 			<div class="rv" use:reveal={{ delay: 60 }}>
-				<dt class="note">Availability</dt>
-				<dd><span class="todo-note">{site.availability}</span></dd>
-			</div>
-			<div class="rv" use:reveal={{ delay: 120 }}>
 				<dt class="note">GitHub</dt>
 				<dd>
 					{#if site.links.github}
@@ -60,7 +63,7 @@
 					{/if}
 				</dd>
 			</div>
-			<div class="rv" use:reveal={{ delay: 180 }}>
+			<div class="rv" use:reveal={{ delay: 120 }}>
 				<dt class="note">LinkedIn</dt>
 				<dd>
 					{#if site.links.linkedin}
@@ -73,7 +76,12 @@
 		</dl>
 
 		<p class="ct__ps rv" use:reveal>
-			Response signal travels fastest when the subject line says what the system should do.
+			{t(
+				l(
+					'Tip: a subject line that says what you need gets a faster reply.',
+					'Tips: en emnelinje som sier hva du trenger, får raskere svar.'
+				)
+			)}
 		</p>
 	</section>
 </div>

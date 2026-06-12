@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { l, t } from '$lib/i18n.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<Seo title="Signal lost" description="This route does not exist." path={page.url.pathname} />
+<Seo
+	title={l('Signal lost', 'Signal mistet')}
+	description={l('This route does not exist.', 'Denne ruten finnes ikke.')}
+	path={page.url.pathname}
+/>
 
 <div class="page err">
 	<svg class="err__scheme" viewBox="0 0 400 80" aria-hidden="true">
@@ -11,16 +16,22 @@
 		<path d="M196 32 l16 16 M212 32 l-16 16" stroke="var(--signal)" stroke-width="2.5" fill="none" />
 		<path d="M228 40 H 390" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity="0.4" />
 	</svg>
-	<p class="note note--signal">{page.status} · route not found</p>
-	<h1>Signal lost.</h1>
+	<p class="note note--signal">{page.status} · {t(l('route not found', 'fant ikke ruten'))}</p>
+	<h1>{t(l('Signal lost.', 'Signalet er borte.'))}</h1>
 	<p class="err__msg">
-		Nothing is wired to <code>{page.url.pathname}</code>. The line was probably moved,
-		renamed, or never existed.
+		{t(l('Nothing is wired to', 'Ingenting er koblet til'))}
+		<code>{page.url.pathname}</code>.
+		{t(
+			l(
+				'The line was probably moved, renamed, or never existed.',
+				'Linjen ble trolig flyttet, endret navn, eller fantes aldri.'
+			)
+		)}
 	</p>
 	<nav class="err__routes" aria-label="Recovery routes">
-		<a href="/">Index</a>
-		<a href="/work">Work</a>
-		<a href="/contact">Contact</a>
+		<a href="/">{t(l('Index', 'Indeks'))}</a>
+		<a href="/work">{t(l('Work', 'Arbeid'))}</a>
+		<a href="/contact">{t(l('Contact', 'Kontakt'))}</a>
 	</nav>
 </div>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { site, nav } from "$lib/data/site";
+  import { l, t } from "$lib/i18n.svelte";
 
   const year = new Date().getFullYear();
 </script>
@@ -8,22 +9,22 @@
   <div class="page">
     <div class="ft__grid">
       <div>
-        <p class="note">Signal</p>
+        <p class="note">{t(l("Contact", "Kontakt"))}</p>
         <a class="ft__mail" href="mailto:{site.email}">{site.email}</a>
-        <p class="ft__loc">{site.location} · CET</p>
+        <p class="ft__loc">{t(site.location)} · CET</p>
       </div>
 
       <nav aria-label="Footer">
-        <p class="note">Routes</p>
+        <p class="note">{t(l("Pages", "Sider"))}</p>
         <ul>
           {#each nav as item (item.href)}
-            <li><a href={item.href}>{item.label}</a></li>
+            <li><a href={item.href}>{t(item.label)}</a></li>
           {/each}
         </ul>
       </nav>
 
       <div>
-        <p class="note">Elsewhere</p>
+        <p class="note">{t(l("Elsewhere", "Andre steder"))}</p>
         <ul>
           <li>
             {#if site.links.github}
@@ -46,9 +47,11 @@
     <div class="ft__base">
       <p class="note">© {year} Krystian Mazurkiewicz</p>
       <p class="note">
-        Built with SvelteKit · Set in Archivo &amp; IBM Plex Mono
+        {t(l("Built with SvelteKit · Set in Archivo & IBM Plex Mono", "Bygget med SvelteKit · Satt i Archivo og IBM Plex Mono"))}
       </p>
-      <p class="note" aria-hidden="true">⌨ type “lab” anywhere</p>
+      <p class="note" aria-hidden="true">
+        {t(l("⌨ type “lab” anywhere", "⌨ skriv «lab» hvor som helst"))}
+      </p>
     </div>
   </div>
 </footer>

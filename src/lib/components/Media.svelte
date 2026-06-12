@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { CaseMedia } from '$lib/data/projects';
 	import { isPlaceholderMedia } from '$lib/data/projects';
+	import { t } from '$lib/i18n.svelte';
 	import Pic from './Pic.svelte';
 	import PlaceholderFrame from './PlaceholderFrame.svelte';
 
@@ -15,7 +16,7 @@
 </script>
 
 {#if isPlaceholderMedia(media)}
-	<PlaceholderFrame label={media.placeholder} ratio={media.ratio} />
+	<PlaceholderFrame label={t(media.placeholder)} ratio={media.ratio} />
 {:else}
-	<Pic key={media.key} alt={media.alt} frame={media.frame ?? 'plain'} {sizes} {loading} {fetchpriority} />
+	<Pic key={media.key} alt={t(media.alt)} frame={media.frame ?? 'plain'} {sizes} {loading} {fetchpriority} />
 {/if}

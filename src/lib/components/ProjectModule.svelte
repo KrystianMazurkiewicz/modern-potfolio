@@ -6,6 +6,7 @@
 	 */
 	import type { Project } from '$lib/data/projects';
 	import { isPending, isPlaceholderMedia } from '$lib/data/projects';
+	import { l, t } from '$lib/i18n.svelte';
 	import { reveal } from '$lib/motion/reveal';
 	import Media from './Media.svelte';
 	import IoLine from './IoLine.svelte';
@@ -33,27 +34,28 @@
 
 	<div class="mod__meta">
 		<p class="note rv" use:reveal>
-			Module {project.index} · {project.status}{isPending(project.year) ? '' : ` · ${project.year}`}
+			{t(l('Module', 'Modul'))}
+			{project.index} · {t(project.status)}{isPending(project.year) ? '' : ` · ${t(project.year)}`}
 		</p>
 		<h3 class="rv" use:reveal={{ delay: 60 }} style:view-transition-name="vt-title-{project.slug}">
-			<a href="/work/{project.slug}">{project.title}</a>
+			<a href="/work/{project.slug}">{t(project.title)}</a>
 		</h3>
-		<p class="mod__prop rv" use:reveal={{ delay: 120 }}>{project.proposition}</p>
+		<p class="mod__prop rv" use:reveal={{ delay: 120 }}>{t(project.proposition)}</p>
 		<div class="rv" use:reveal={{ delay: 180 }}>
 			<IoLine input={project.io.input} output={project.io.output} />
 		</div>
 		<dl class="mod__facts rv" use:reveal={{ delay: 240 }}>
 			<div>
-				<dt class="note">Role</dt>
-				<dd>{project.roles.join(' · ')}</dd>
+				<dt class="note">{t(l('Role', 'Rolle'))}</dt>
+				<dd>{project.roles.map(t).join(' · ')}</dd>
 			</div>
 			<div>
 				<dt class="note">Type</dt>
-				<dd>{project.type}</dd>
+				<dd>{t(project.type)}</dd>
 			</div>
 		</dl>
 		<a class="mod__open rv" use:reveal={{ delay: 300 }} href="/work/{project.slug}">
-			Open case study
+			{t(l('Open case study', 'Åpne casestudie'))}
 			<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h13M13 5L9.5 1.5M13 5L9.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
 		</a>
 	</div>

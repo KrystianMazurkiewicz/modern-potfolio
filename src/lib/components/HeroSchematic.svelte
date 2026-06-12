@@ -6,6 +6,7 @@
 	 * motion pauses the SVG clock and shows the finished diagram.
 	 */
 	import { prefersReducedMotion } from '$lib/motion/preferences';
+	import { l, t } from '$lib/i18n.svelte';
 
 	let svgEl: SVGSVGElement;
 
@@ -19,7 +20,12 @@
 		bind:this={svgEl}
 		viewBox="0 0 960 200"
 		role="img"
-		aria-label="Diagram: an unclear idea, drawn as three loose strands, is routed through four stations — discover, design, build, ship — and leaves as one working system."
+		aria-label={t(
+			l(
+				'Diagram: an unclear idea, drawn as three loose strands, is routed through four stations — discover, design, build, ship — and leaves as one working system.',
+				'Diagram: en uklar idé, tegnet som tre løse tråder, rutes gjennom fire stasjoner — forstå, design, bygg, lever — og kommer ut som ett fungerende system.'
+			)
+		)}
 	>
 		<!-- input strands: dashed = not yet understood -->
 		<g class="strands">
@@ -42,10 +48,10 @@
 
 		<!-- station labels (hidden on narrow screens; HTML row takes over) -->
 		<g class="labels" aria-hidden="true">
-			<text x="204" y="138">discover</text>
-			<text x="420" y="138">design</text>
-			<text x="620" y="138">build</text>
-			<text x="800" y="138">ship</text>
+			<text x="204" y="138">{t(l('discover', 'forstå'))}</text>
+			<text x="420" y="138">{t(l('design', 'design'))}</text>
+			<text x="620" y="138">{t(l('build', 'bygg'))}</text>
+			<text x="800" y="138">{t(l('ship', 'lever'))}</text>
 		</g>
 
 		<!-- pulses -->
@@ -66,9 +72,9 @@
 	</svg>
 
 	<div class="scheme__captions" aria-hidden="true">
-		<span class="note">In — unclear idea</span>
-		<span class="scheme__stages note">discover · design · build · ship</span>
-		<span class="note note--signal">Out — working system</span>
+		<span class="note">{t(l('In — unclear idea', 'Inn — uklar idé'))}</span>
+		<span class="scheme__stages note">{t(l('discover · design · build · ship', 'forstå · design · bygg · lever'))}</span>
+		<span class="note note--signal">{t(l('Out — working system', 'Ut — fungerende system'))}</span>
 	</div>
 </div>
 

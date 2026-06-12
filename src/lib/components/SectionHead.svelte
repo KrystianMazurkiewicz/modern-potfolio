@@ -1,9 +1,11 @@
 <script lang="ts">
+	import type { Txt } from '$lib/data/projects';
+	import { t } from '$lib/i18n.svelte';
 	import { reveal } from '$lib/motion/reveal';
 
 	interface Props {
-		note: string;
-		title: string;
+		note: Txt;
+		title: Txt;
 		id?: string;
 	}
 
@@ -11,8 +13,8 @@
 </script>
 
 <header class="sh" {id}>
-	<p class="note rv" use:reveal>{note}</p>
-	<h2 class="rv" use:reveal={{ delay: 80 }}>{title}</h2>
+	<p class="note rv" use:reveal>{t(note)}</p>
+	<h2 class="rv" use:reveal={{ delay: 80 }}>{t(title)}</h2>
 	<div class="sh__rule rv" use:reveal={{ delay: 160 }} aria-hidden="true"></div>
 </header>
 

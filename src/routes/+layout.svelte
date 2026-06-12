@@ -6,6 +6,7 @@
 
 	import { onNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { detectLocale } from '$lib/i18n.svelte';
 	import { prefersReducedMotion } from '$lib/motion/preferences';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
@@ -13,6 +14,11 @@
 	let { children } = $props();
 
 	const inLab = $derived(page.url.pathname.startsWith('/lab'));
+
+	// Saved choice, else IP country (NO → Norwegian), else English.
+	$effect(() => {
+		detectLocale();
+	});
 
 	// Cross-page continuity via the View Transitions API where available.
 	onNavigate((navigation) => {

@@ -1,5 +1,7 @@
 <script lang="ts">
+	import type { Txt } from '$lib/data/projects';
 	import { isPending, isPlaceholderMedia } from '$lib/data/projects';
+	import { l, t } from '$lib/i18n.svelte';
 	import { pic } from '$lib/images';
 	import { reveal } from '$lib/motion/reveal';
 	import Seo from '$lib/components/Seo.svelte';
@@ -10,40 +12,41 @@
 
 	const p = $derived(data.project);
 	const nb = $derived(data.neighbours);
-	const heroIsWide = $derived(
-		!p.hero || isPlaceholderMedia(p.hero) || p.hero.frame !== 'phone'
-	);
 
-	function isWideShot(item: (typeof p.gallery)[number]) {
+	/* Wide vs narrow is decided by the image's real aspect ratio, so a
+	   portrait composite never renders at full container width. */
+	function isWide(item: (typeof p.gallery)[number]) {
 		if (isPlaceholderMedia(item)) {
 			const [w, h] = item.ratio.split('/').map(Number);
-			return w / h >= 1.3;
+			return w / h >= 1.05;
 		}
-		return item.frame !== 'phone';
+		return pic(item.key).aspect >= 1.05;
 	}
+
+	const heroIsWide = $derived(!p.hero || isWide(p.hero));
 </script>
 
 <Seo title={p.title} description={p.proposition} path="/work/{p.slug}" />
 
-{#snippet paras(items: string[])}
-	{#each items as t (t)}
-		{#if isPending(t)}
-			<p><span class="todo-note">{t}</span></p>
+{#snippet paras(items: Txt[])}
+	{#each items as item (t(item))}
+		{#if isPending(item)}
+			<p><span class="todo-note">{t(item)}</span></p>
 		{:else}
-			<p>{t}</p>
+			<p>{t(item)}</p>
 		{/if}
 	{/each}
 {/snippet}
 
-{#snippet section(title: string, items: string[] | undefined, kind: 'text' | 'list' = 'text')}
+{#snippet section(title: Txt, items: Txt[] | undefined, kind: 'text' | 'list' = 'text')}
 	{#if items?.length}
 		<section class="cs__section rv" use:reveal>
-			<h2 class="note note--signal">{title}</h2>
+			<h2 class="note note--signal">{t(title)}</h2>
 			<div class="cs__body">
 				{#if kind === 'list'}
 					<ul>
-						{#each items as t (t)}
-							<li>{#if isPending(t)}<span class="todo-note">{t}</span>{:else}{t}{/if}</li>
+						{#each items as item (t(item))}
+							<li>{#if isPending(item)}<span class="todo-note">{t(item)}</span>{:else}{t(item)}{/if}</li>
 						{/each}
 					</ul>
 				{:else}
@@ -57,31 +60,32 @@
 <article class="cs page">
 	<header class="cs__head">
 		<p class="note rv" use:reveal>
-			<a href="/work">Work index</a> / Module {p.index} · {p.status}
+			<a href="/work">{t(l('Work index', 'Arbeidsindeks'))}</a> / {t(l('Module', 'Modul'))}
+			{p.index} · {t(p.status)}
 		</p>
 		<h1 class="rv" use:reveal={{ delay: 60 }} style:view-transition-name="vt-title-{p.slug}">
-			{p.title}
+			{t(p.title)}
 		</h1>
-		<p class="cs__prop rv" use:reveal={{ delay: 120 }}>{p.proposition}</p>
+		<p class="cs__prop rv" use:reveal={{ delay: 120 }}>{t(p.proposition)}</p>
 		<div class="rv" use:reveal={{ delay: 180 }}>
 			<IoLine input={p.io.input} output={p.io.output} />
 		</div>
 
 		<dl class="cs__meta rv" use:reveal={{ delay: 240 }}>
 			<div>
-				<dt class="note">Role</dt>
-				<dd>{p.roles.join(' · ')}</dd>
+				<dt class="note">{t(l('Role', 'Rolle'))}</dt>
+				<dd>{p.roles.map(t).join(' · ')}</dd>
 			</div>
 			<div>
 				<dt class="note">Type</dt>
-				<dd>{p.type}</dd>
+				<dd>{t(p.type)}</dd>
 			</div>
 			<div>
-				<dt class="note">Period</dt>
-				<dd>{#if isPending(p.year)}<span class="todo-note">{p.year}</span>{:else}{p.year}{/if}</dd>
+				<dt class="note">{t(l('Period', 'Periode'))}</dt>
+				<dd>{#if isPending(p.year)}<span class="todo-note">{t(p.year)}</span>{:else}{t(p.year)}{/if}</dd>
 			</div>
 			<div>
-				<dt class="note">Toolset</dt>
+				<dt class="note">{t(l('Toolset', 'Verktøy'))}</dt>
 				<dd>{p.stack.join(' · ')}</dd>
 			</div>
 		</dl>
@@ -99,20 +103,23 @@
 	{/if}
 
 	<div class="cs__grid">
-		{@render section('Overview', p.overview)}
-		{@render section('Context', p.context)}
-		{@render section('Challenge', p.challenge)}
-		{@render section('Responsibilities', p.responsibilities, 'list')}
-		{@render section('Approach', p.approach)}
+		{@render section(l('Overview', 'Oversikt'), p.overview)}
+		{@render section(l('Context', 'Kontekst'), p.context)}
+		{@render section(l('Challenge', 'Utfordring'), p.challenge)}
+		{@render section(l('Responsibilities', 'Ansvar'), p.responsibilities, 'list')}
+		{@render section(l('Approach', 'Tilnærming'), p.approach)}
 	</div>
 
 	{#if p.gallery.length}
-		<section class="cs__gallery" aria-label="Selected interface imagery">
-			{#each p.gallery as item (isPlaceholderMedia(item) ? item.placeholder : item.key)}
-				<figure class="cs__shot rv" class:cs__shot--wide={isWideShot(item)} use:reveal>
-					<Media media={item} sizes="(min-width: 64rem) 30vw, 92vw" />
+		<section class="cs__gallery" aria-label={t(l('Selected interface imagery', 'Utvalgte skjermbilder'))}>
+			{#each p.gallery as item (isPlaceholderMedia(item) ? t(item.placeholder) : item.key)}
+				<figure class="cs__shot rv" class:cs__shot--wide={isWide(item)} use:reveal>
+					<Media
+						media={item}
+						sizes={isWide(item) ? '(min-width: 80rem) 72rem, 92vw' : '(min-width: 64rem) 30vw, 92vw'}
+					/>
 					{#if item.caption}
-						<figcaption>{item.caption}</figcaption>
+						<figcaption>{t(item.caption)}</figcaption>
 					{/if}
 				</figure>
 			{/each}
@@ -120,7 +127,7 @@
 	{/if}
 
 	{#if p.video}
-		<section class="cs__video rv" use:reveal aria-label="Video walkthrough">
+		<section class="cs__video rv" use:reveal aria-label={t(l('Video walkthrough', 'Videogjennomgang'))}>
 			<!-- svelte-ignore a11y_media_has_caption -->
 			<video
 				controls
@@ -130,22 +137,22 @@
 				width="1680"
 				height="1050"
 			></video>
-			<p class="note">{p.video.caption}</p>
+			<p class="note">{t(p.video.caption)}</p>
 		</section>
 	{/if}
 
 	<div class="cs__grid">
-		{@render section('Technical notes', p.technical, 'list')}
-		{@render section('Outcome', p.outcome)}
-		{@render section('Reflections', p.reflections)}
+		{@render section(l('Technical notes', 'Tekniske notater'), p.technical, 'list')}
+		{@render section(l('Outcome', 'Resultat'), p.outcome)}
+		{@render section(l('Reflections', 'Refleksjoner'), p.reflections)}
 
 		{#if p.links?.length}
 			<section class="cs__section rv" use:reveal>
-				<h2 class="note note--signal">Links</h2>
+				<h2 class="note note--signal">{t(l('Links', 'Lenker'))}</h2>
 				<div class="cs__body">
 					<ul>
 						{#each p.links as link (link.href)}
-							<li><a href={link.href} rel="external noopener">{link.label}</a></li>
+							<li><a href={link.href} rel="external noopener">{t(link.label)}</a></li>
 						{/each}
 					</ul>
 				</div>
@@ -153,14 +160,14 @@
 		{/if}
 	</div>
 
-	<nav class="cs__nav" aria-label="Project navigation">
+	<nav class="cs__nav" aria-label={t(l('Project navigation', 'Prosjektnavigasjon'))}>
 		<a href="/work/{nb.prev.slug}">
-			<span class="note">← Previous module</span>
-			<span class="cs__nav-title">{nb.prev.title}</span>
+			<span class="note">← {t(l('Previous module', 'Forrige modul'))}</span>
+			<span class="cs__nav-title">{t(nb.prev.title)}</span>
 		</a>
 		<a class="cs__nav-next" href="/work/{nb.next.slug}">
-			<span class="note">Next module →</span>
-			<span class="cs__nav-title">{nb.next.title}</span>
+			<span class="note">{t(l('Next module', 'Neste modul'))} →</span>
+			<span class="cs__nav-title">{t(nb.next.title)}</span>
 		</a>
 	</nav>
 </article>
@@ -254,13 +261,15 @@
 		max-width: var(--measure);
 	}
 
+	/* 2px tall and pixel-aligned: at fractional zoom a 1px line at an em-based
+	   offset rounds to different device-pixel heights from item to item. */
 	.cs__body li::before {
 		content: '';
 		position: absolute;
 		left: 0;
-		top: 0.62em;
+		top: calc(0.8em - 1px);
 		width: 0.7rem;
-		height: 1px;
+		height: 2px;
 		background: var(--signal);
 	}
 
@@ -345,6 +354,7 @@
 
 		.cs__shot--wide {
 			grid-column: auto;
+			max-width: none;
 		}
 	}
 </style>

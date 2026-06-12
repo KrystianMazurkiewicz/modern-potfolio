@@ -128,6 +128,54 @@
 		"width": 432,
 		"height": 932
 	},
+	"talent-autopilot/tap-ai-insights": {
+		"base": "/images/talent-autopilot/tap-ai-insights",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680,
+			1920
+		],
+		"width": 2880,
+		"height": 1620
+	},
+	"talent-autopilot/tap-candidates": {
+		"base": "/images/talent-autopilot/tap-candidates",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680,
+			1920
+		],
+		"width": 2880,
+		"height": 1620
+	},
+	"talent-autopilot/tap-dashboard": {
+		"base": "/images/talent-autopilot/tap-dashboard",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680,
+			1920
+		],
+		"width": 2880,
+		"height": 1620
+	},
+	"talent-autopilot/tap-pipeline": {
+		"base": "/images/talent-autopilot/tap-pipeline",
+		"widths": [
+			400,
+			800,
+			1280,
+			1680,
+			1920
+		],
+		"width": 2880,
+		"height": 1620
+	},
 	"trashtracker/trashtracker-dashboard-mobile": {
 		"base": "/images/trashtracker/trashtracker-dashboard-mobile",
 		"widths": [
@@ -166,6 +214,24 @@
 		"width": 432,
 		"height": 932
 	},
+	"vegvesen-trafikk/vegvesen-camera-view": {
+		"base": "/images/vegvesen-trafikk/vegvesen-camera-view",
+		"widths": [
+			400,
+			460
+		],
+		"width": 460,
+		"height": 996
+	},
+	"vegvesen-trafikk/vegvesen-favourites": {
+		"base": "/images/vegvesen-trafikk/vegvesen-favourites",
+		"widths": [
+			400,
+			460
+		],
+		"width": 460,
+		"height": 996
+	},
 	"vegvesen-trafikk/vegvesen-hero-screen": {
 		"base": "/images/vegvesen-trafikk/vegvesen-hero-screen",
 		"widths": [
@@ -192,6 +258,15 @@
 		],
 		"width": 506,
 		"height": 1070
+	},
+	"vegvesen-trafikk/vegvesen-route-alerts": {
+		"base": "/images/vegvesen-trafikk/vegvesen-route-alerts",
+		"widths": [
+			400,
+			460
+		],
+		"width": 460,
+		"height": 996
 	},
 	"vegvesen-trafikk/vegvesen-weather-forecast-mobile": {
 		"base": "/images/vegvesen-trafikk/vegvesen-weather-forecast-mobile",

@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { featured, projects } from '$lib/data/projects';
+	import { featured, prototypes, projects, isPending } from '$lib/data/projects';
 	import { capabilities } from '$lib/data/capabilities';
 	import { site } from '$lib/data/site';
+	import { l, t } from '$lib/i18n.svelte';
 	import { reveal } from '$lib/motion/reveal';
 	import Seo from '$lib/components/Seo.svelte';
 	import HeroSchematic from '$lib/components/HeroSchematic.svelte';
@@ -26,50 +27,106 @@
 <!-- ──────────────────────────────── hero ─────────────────────────────── -->
 <section class="hero page">
 	<p class="hero__id note">
-		Krystian Mazurkiewicz · Full-stack developer &amp; product builder · Drammen, Norway
+		Krystian Mazurkiewicz · {t(site.role)} · {t(site.location)}
 	</p>
-	<h1 class="hero__title" aria-label="Unclear ideas in. Working systems out.">
-		<span class="hero__line"><span>Unclear ideas in.</span></span>
-		<span class="hero__line hero__line--2"><span>Working systems <em>out.</em></span></span>
+	<h1 class="hero__title" aria-label={t(site.tagline)}>
+		{#if t(site.tagline).startsWith('Unclear')}
+			<span class="hero__line"><span>Unclear ideas in.</span></span>
+			<span class="hero__line hero__line--2"><span>Working systems <em>out.</em></span></span>
+		{:else}
+			<span class="hero__line"><span>Uklare idéer inn.</span></span>
+			<span class="hero__line hero__line--2"><span>Fungerende systemer <em>ut.</em></span></span>
+		{/if}
 	</h1>
 
 	<HeroSchematic />
 
 	<div class="hero__feet">
 		<p class="hero__now">
-			Currently: building real-time traffic services at <strong>Statens vegvesen</strong> and
-			co-running <strong>Talent AutoPilot</strong>, an explainable-AI recruitment startup.
+			{#if t(site.tagline).startsWith('Unclear')}
+				I’m Krystian — a full-stack developer in Drammen, Norway. By day I build
+				<strong>Vegvesen trafikk</strong>, Norway’s national traffic app, at Statens vegvesen.
+				The rest of the time I’m building <strong>Talent AutoPilot</strong>, an AI recruitment
+				startup, as co-founder.
+			{:else}
+				Jeg er Krystian — fullstackutvikler i Drammen. Til daglig bygger jeg
+				<strong>Vegvesen trafikk</strong>, Norges nasjonale trafikkapp, hos Statens vegvesen.
+				Resten av tiden bygger jeg <strong>Talent AutoPilot</strong>, en AI-rekrutteringsstartup,
+				som medgründer.
+			{/if}
 		</p>
-		<p class="note" aria-hidden="true">↓ four systems below</p>
+		<p class="note" aria-hidden="true">{t(l('↓ the systems below', '↓ systemene nedenfor'))}</p>
 	</div>
 </section>
 
 <!-- ──────────────────────────── selected work ────────────────────────── -->
 <section class="work page" aria-labelledby="work-title">
-	<SectionHead note="Selected work · modules 01–04" title="Systems currently in motion" id="work-title" />
+	<SectionHead
+		note={l('Day job & startup · modules 01–02', 'Jobb og startup · modul 01–02')}
+		title={l('Systems currently in motion', 'Systemer i bevegelse')}
+		id="work-title"
+	/>
 
 	{#each featured as project, i (project.slug)}
 		<ProjectModule {project} flip={i % 2 === 1} />
 	{/each}
+</section>
 
+<!-- ───────────────────────── prototypes & studies ────────────────────── -->
+<section class="proto page" aria-labelledby="proto-title">
+	<SectionHead
+		note={l('Archive · modules 03–07', 'Arkiv · modul 03–07')}
+		title={l('Built to learn', 'Bygget for å lære')}
+		id="proto-title"
+	/>
+	<p class="proto__intro rv" use:reveal>
+		{t(
+			l(
+				'Prototypes, studies and experiments. None of these run in production — they were built to prove a workflow, pass a course, or answer a question. Kept here because they show the route, not just the destination.',
+				'Prototyper, studier og eksperimenter. Ingen av disse kjører i produksjon — de ble bygget for å bevise en arbeidsflyt, bestå et emne eller besvare et spørsmål. De står her fordi de viser ruta, ikke bare målet.'
+			)
+		)}
+	</p>
+	<ol class="proto__list">
+		{#each prototypes as p, i (p.slug)}
+			<li class="rv" use:reveal={{ delay: i * 60 }}>
+				<a href="/work/{p.slug}">
+					<span class="note">{p.index} · {t(p.status)}{isPending(p.year) ? '' : ` · ${t(p.year)}`}</span>
+					<span class="proto__name">{t(p.title)}</span>
+					<span class="proto__prop">{t(p.proposition)}</span>
+				</a>
+			</li>
+		{/each}
+	</ol>
 	<p class="work__more rv" use:reveal>
-		<a href="/work">Full work index — {String(projects.length).padStart(2, '0')} entries <span aria-hidden="true">→</span></a>
+		<a href="/work"
+			>{t(l('Full work index', 'Full arbeidsindeks'))} — {String(projects.length).padStart(2, '0')}
+			{t(l('entries', 'oppføringer'))} <span aria-hidden="true">→</span></a
+		>
 	</p>
 </section>
 
 <!-- ─────────────────────────── capabilities strip ────────────────────── -->
 <section class="caps page" aria-labelledby="caps-title">
-	<SectionHead note="Capabilities · stations A–F" title="One person, the whole route" id="caps-title" />
+	<SectionHead
+		note={l('Capabilities · stations A–F', 'Kompetanse · stasjon A–F')}
+		title={l('One person, the whole route', 'Én person, hele ruta')}
+		id="caps-title"
+	/>
 	<p class="caps__intro rv" use:reveal>
-		Every project above passed through the same six stations — sometimes with a team,
-		sometimes with Krystian operating all of them. The full map, with proof, is on the profile.
+		{t(
+			l(
+				'Every project above passed through the same six stations — sometimes with a team, sometimes with me running all of them. The full map, with proof, is on the profile.',
+				'Hvert prosjekt over har vært gjennom de samme seks stasjonene — noen ganger med et team, noen ganger med meg på alle sammen. Hele kartet, med bevis, ligger på profilen.'
+			)
+		)}
 	</p>
 	<ol class="caps__row">
 		{#each capabilities as cap, i (cap.id)}
 			<li class="rv" use:reveal={{ delay: i * 70 }}>
 				<a href="/profile#capabilities">
 					<span class="note note--signal">{cap.stage}</span>
-					<span class="caps__name">{cap.name}</span>
+					<span class="caps__name">{t(cap.name)}</span>
 				</a>
 			</li>
 		{/each}
@@ -79,11 +136,17 @@
 <!-- ─────────────────────────────── contact ───────────────────────────── -->
 <section class="cta page" aria-labelledby="cta-title">
 	<div class="cta__box rv" use:reveal>
-		<p class="note">Open input</p>
-		<h2 id="cta-title">Have an unclear idea?<br />That’s the accepted format.</h2>
+		<p class="note">{t(l('Open input', 'Åpen inngang'))}</p>
+		<h2 id="cta-title">
+			{#if t(site.tagline).startsWith('Unclear')}
+				Have an unclear idea?<br />That’s the accepted format.
+			{:else}
+				Har du en uklar idé?<br />Det er formatet som godtas her.
+			{/if}
+		</h2>
 		<div class="cta__actions">
 			<a class="cta__mail" href="mailto:{site.email}">{site.email}</a>
-			<a class="cta__alt" href="/contact">Contact details →</a>
+			<a class="cta__alt" href="/contact">{t(l('Contact details', 'Kontaktinfo'))} →</a>
 		</div>
 	</div>
 </section>
@@ -158,7 +221,13 @@
 
 	/* work */
 	.work {
-		padding-block: var(--s7);
+		padding-block: var(--s7) 0;
+	}
+
+	/* the section head already draws a rule; the first module shouldn't add a second */
+	.work :global(.mod:first-of-type) {
+		border-top: 0;
+		padding-top: var(--s4);
 	}
 
 	.work__more {
@@ -177,6 +246,58 @@
 
 	.work__more a:hover {
 		color: var(--signal-text);
+	}
+
+	/* prototypes & studies */
+	.proto {
+		padding-block: var(--s7);
+	}
+
+	.proto__intro {
+		color: var(--ink-soft);
+		margin-bottom: var(--s6);
+	}
+
+	.proto__list {
+		list-style: none;
+		margin: 0 0 var(--s6);
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1px;
+		background: var(--line);
+		border: 1px solid var(--line);
+	}
+
+	.proto__list a {
+		display: grid;
+		gap: var(--s2);
+		align-content: start;
+		padding: var(--s4);
+		height: 100%;
+		background: var(--paper);
+		text-decoration: none;
+		transition: background var(--dur-1) var(--ease-swift);
+	}
+
+	.proto__list a:hover {
+		background: var(--paper-raised);
+	}
+
+	.proto__name {
+		font-weight: 640;
+		font-size: var(--text-l);
+		font-stretch: 94%;
+	}
+
+	.proto__list a:hover .proto__name {
+		color: var(--signal-text);
+	}
+
+	.proto__prop {
+		color: var(--ink-soft);
+		font-size: var(--text-s);
+		line-height: 1.5;
 	}
 
 	/* capabilities strip */
